@@ -1,5 +1,7 @@
 # dsh-effort-slider-universal
 
+Universal reasoning-effort slider for DeepSeek Harness (DSH). The official model menu only renders its reasoning-effort row when a model declares `reasoning.efforts` metadata, so for most third-party providers (Kimi, GLM, Qwen, subscription models) the effort control simply disappears. This plugin rebuilds that row when it is missing and synthesizes sensible effort levels per provider, so every model gets a working, draggable effort slider. Write-backs go through the official `directory.select()` entry point; if a provider rejects a synthesized level, the plugin says so visibly and stops retrying instead of spamming the host. 470 tests cover row injection, level synthesis, idempotency, and rejection handling. MIT licensed; based on Microqian2th/dsh-codex-effort-slider 1.1.4.
+
 **全模型推理滑条 / Universal reasoning-effort slider for DeepSeek Harness (DSH).**
 
 把官方模型菜单里的「推理等级」那一行，改成一条可拖动的连续滑条 ——
